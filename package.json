@@ -1,0 +1,21 @@
+{
+  "name": "projeto-perguntas-e-respostas",
+  "version": "1.0.0",
+  "description": "Projeto de Perguntas e respostas",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Nicolas Souza Do Carmo",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "bootstrap": "^5.3.8",
+    "dotenv": "^17.4.2",
+    "ejs": "^5.0.2",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "mysql2": "^3.22.2",
+    "sequelize": "^6.37.8"
+  }
+}
