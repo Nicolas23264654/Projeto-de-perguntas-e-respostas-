@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeFlow - Fazer Pergunta</title>
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/Style.css">
+    <style>
+        body { background-color: #f4f6f8; }
+        .navbar-brand { font-weight: 700; font-size: 1.4rem; color: #1a1a2e !important; }
+        .nav-link { color: #555 !important; font-size: 0.9rem; }
+        .nav-link:hover { color: #1a1a2e !important; }
+        .card { border: none; border-radius: 12px; }
+        .btn-primary-custom {
+            background-color: #2ecc71;
+            border: none;
+            color: white;
+        }
+        .btn-primary-custom:hover { background-color: #27ae60; color: white; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/"></a>
+            <div class="collapse navbar-collapse justify-content-end">
+                <ul class="navbar-nav gap-3">
+                    <li class="nav-item"><a class="nav-link" href="/">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/perguntar">Perguntar</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo -->
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-7">
+
+                <!-- Título -->
+                <div class="text-center mb-4">
+                    <h1 class="display-5 fw-bold" style="color: #1a1a2e;">Faça sua pergunta</h1>
+                    <p class="text-muted">Descreva sua dúvida com detalhes para obter melhores respostas</p>
+                </div>
+
+                <!-- Formulário -->
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <form method="post" action="/salvarpergunta">
+                            <!-- o método post envia os dados para o servidor na rota /salvarpergunta -->
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Título</label>
+                                <input type="text" placeholder="Resumo da sua pergunta" class="form-control" name="titulo">
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Descrição</label>
+                                <textarea placeholder="Descreva sua pergunta com detalhes" class="form-control" name="descricao" rows="5"></textarea>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary-custom btn-lg rounded-pill px-5">Enviar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

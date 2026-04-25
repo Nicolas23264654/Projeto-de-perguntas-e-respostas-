@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeFlow - Perguntas e Respostas</title>
+    <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/Style.css">
+    <style>
+        body { background-color: #f4f6f8; }
+        .navbar-brand { font-weight: 700; font-size: 1.4rem; color: #1a1a2e !important; }
+        .nav-link { color: #555 !important; font-size: 0.9rem; }
+        .nav-link:hover { color: #1a1a2e !important; }
+        .card { border: none; border-radius: 12px; }
+        .card-title { font-weight: 700; color: #1a1a2e; }
+        .card-text { color: #6c757d; font-size: 0.95rem; }
+        .btn-primary-custom {
+            background-color: #2ecc71;
+            border: none;
+            color: white;
+        }
+        .btn-primary-custom:hover { background-color: #27ae60; color: white; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="/"></a>
+            <div class="collapse navbar-collapse justify-content-end">
+                <ul class="navbar-nav gap-3">
+                    <li class="nav-item"><a class="nav-link" href="/">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/perguntar">Perguntar</a></li>
+                    <% if (admin) { %>
+                        <li class="nav-item"><a class="nav-link text-danger fw-bold" href="/admin/logout">Sair Admin</a></li>
+                    <% } else { %>
+                        <li class="nav-item"><a class="nav-link" href="/admin">Admin</a></li>
+                    <% } %>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo -->
+    <div class="container py-5">
+
+        <!-- Título -->
+        <div class="text-center mb-4">
+            <h1 class="display-5 fw-bold" style="color: #1a1a2e;">Perguntas e Respostas</h1>
+            <p class="text-muted">Tire suas dúvidas e ajude a comunidade</p>
+        </div>
+
+        <!-- Botão -->
+        <div class="text-center mb-5">
+            <a href="/perguntar" class="btn btn-primary-custom btn-lg rounded-pill px-5">
+                + Faça sua pergunta
+            </a>
+        </div>
+
+        <!-- Cards -->
+        <% perguntas.forEach(pergunta => { %>
+            <div class="card shadow-sm mb-3">
+                <div class="card-body p-4">
+                    <h5 class="card-title"><%= pergunta.titulo %></h5>
+                    <p class="card-text mt-2"><%= pergunta.descricao %></p>
+                    <div class="d-flex gap-2">
+                        <a href="/pergunta/<%= pergunta.id %>" class="btn btn-outline-secondary btn-sm rounded-pill px-4">Responder</a>
+                        <% if (admin) { %>
+                            <form method="post" action="/deletarpergunta">
+                                <input type="hidden" name="id" value="<%= pergunta.id %>">
+                                <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-4">Excluir</button>
+                            </form>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        <% }); %>
+
+    </div>
+
+    <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
